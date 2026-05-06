@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>KIKO | Locally Made Foreign Food</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        surface: '#ffffff',
+                        'on-surface': '#1a1c1c',
+                        primary: '#71585b',
+                        'on-primary': '#ffffff',
+                        'primary-container': '#fdf2f3', // Very light pink
+                        'primary-accent': '#f8d7da',   // Light pink
+                        secondary: '#51625d',
+                        'secondary-container': '#f0f4f3',
+                        outline: '#e5e7eb',
+                        background: '#ffffff',
+                    },
+                    borderRadius: {
+                        'sm': '0.25rem',
+                        'DEFAULT': '0.5rem',
+                        'md': '0.75rem',
+                        'lg': '1rem',
+                        'xl': '1.5rem',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'unit': '8px',
+                        'container-padding': '32px',
+                        'gutter': '24px',
+                        'section-gap': '100px',
+                        'element-gap': '16px',
+                    },
+                    fontFamily: {
+                        headline: ['Plus Jakarta Sans', 'sans-serif'],
+                        body: ['Be Vietnam Pro', 'sans-serif'],
+                    }
+                },
+            },
+        }
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1a1c1c;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #f3f4f6;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            border-color: #f8d7da;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f3f4f6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f8d7da;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f8d7da;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white selection:bg-primary-accent selection:text-primary">
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white hidden">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <button id="close-menu" class="absolute top-8 right-8 p-2">
+                <span class="material-symbols-outlined text-4xl">close</span>
+            </button>
+            <a href="#hero" class="font-headline text-3xl font-light hover:text-primary">Home</a>
+            <a href="#about" class="font-headline text-3xl font-light hover:text-primary">About</a>
+            <a href="#menu" class="font-headline text-3xl font-light hover:text-primary">Menu</a>
+            <a href="#visit" class="font-headline text-3xl font-light hover:text-primary">Visit</a>
+            <button onclick="toggleModal()" class="mt-4 bg-primary text-white px-8 py-4 rounded-full font-headline tracking-widest text-sm uppercase">BOOK TABLE</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-50">
+        <div class="max-w-[1200px] mx-auto px-container-padding py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-primary-accent rounded-lg flex items-center justify-center">
+                    <span class="font-headline font-bold text-primary text-sm">K</span>
+                </div>
+                <span class="font-headline text-xl font-bold tracking-tight text-on-surface">KIKO</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#hero" class="nav-link text-xs uppercase tracking-widest">Home</a>
+                <a href="#about" class="nav-link text-xs uppercase tracking-widest">Our Concept</a>
+                <a href="#menu" class="nav-link text-xs uppercase tracking-widest">Menu</a>
+                <a href="#visit" class="nav-link text-xs uppercase tracking-widest">Find Us</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleModal()" class="hidden md:block bg-on-surface text-white px-6 py-2.5 rounded-full font-headline text-[10px] font-bold tracking-widest uppercase hover:bg-primary transition-all active:scale-95">
+                    Reserve
+                </button>
+                <button id="open-menu" class="md:hidden p-2">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-[90vh] flex items-center pt-20">
+            <div class="max-w-[1200px] mx-auto px-container-padding grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <span class="inline-block bg-primary-container text-primary px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] mb-6 uppercase">Quality Meets Locality</span>
+                    <h1 class="font-headline text-6xl md:text-8xl font-bold leading-tight mb-8 text-on-surface">
+                        KIKO
+                    </h1>
+                    <h2 class="font-headline text-2xl md:text-3xl font-light text-on-surface/60 mb-8 italic">
+                        Locally Made Foreign Food.
+                    </h2>
+                    <p class="font-body text-lg text-on-surface/50 max-w-md mb-10 leading-relaxed">
+                        Discover a unique culinary bridge where international flavors are crafted with the freshest local ingredients. Neat. Professional. Delicious.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#menu" class="bg-primary text-white px-8 py-4 rounded-full font-headline text-xs font-bold tracking-widest uppercase hover:shadow-lg transition-all">The Menu</a>
+                        <a href="#about" class="border border-outline px-8 py-4 rounded-full font-headline text-xs font-bold tracking-widest uppercase hover:bg-gray-50 transition-all">Our Story</a>
+                    </div>
+                </div>
+
+                <div class="relative reveal h-[500px] md:h-[600px]">
+                    <div class="w-full h-full rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1200" alt="KIKO Cafe Interior" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden md:block border border-gray-100">
+                        <p class="font-headline font-bold text-primary mb-1">Authentic Flavors</p>
+                        <p class="text-xs text-on-surface/40">Sourced Locally, Inspired Globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concept Section -->
+        <section id="about" class="py-section-gap px-container-padding bg-gray-50/30">
+            <div class="max-w-[1200px] mx-auto text-center reveal">
+                <span class="text-primary font-headline text-[10px] font-bold tracking-[0.4em] uppercase mb-4 block">The Concept</span>
+                <h2 class="font-headline text-4xl font-light mb-12">Globally Inspired. <span class="font-bold">Locally Crafted.</span></h2>
+                <div class="grid md:grid-cols-3 gap-12 text-left mt-20">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">restaurant</span>
+                        </div>
+                        <h3 class="font-headline font-bold">International Taste</h3>
+                        <p class="text-sm text-on-surface/50 leading-relaxed">We bring the most beloved foreign dishes to your plate, maintaining authentic flavors while utilizing the best of Sri Lankan produce.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">eco</span>
+                        </div>
+                        <h3 class="font-headline font-bold">Local Sourcing</h3>
+                        <p class="text-sm text-on-surface/50 leading-relaxed">By partnering with local farmers, we ensure that every ingredient in our foreign recipes is fresh, sustainable, and supports our community.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">workspace_premium</span>
+                        </div>
+                        <h3 class="font-headline font-bold">Premium Quality</h3>
+                        <p class="text-sm text-on-surface/50 leading-relaxed">Our professional chefs focus on precision and presentation, ensuring a neat and high-end dining experience in every visit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Highlight -->
+        <section id="menu" class="py-section-gap px-container-padding">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+                    <div>
+                        <span class="text-primary font-headline text-[10px] font-bold tracking-[0.4em] uppercase">Selections</span>
+                        <h2 class="font-headline text-4xl mt-4">Artisanal Menu</h2>
+                    </div>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest border-b-2 border-primary-accent pb-1 hover:text-primary transition-colors">View All Items</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card rounded-2xl overflow-hidden reveal">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=600" alt="Italian Pasta" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-headline font-bold">Artisanal Pasta</h4>
+                                <span class="text-primary font-bold">Rs. 2400</span>
+                            </div>
+                            <p class="text-xs text-on-surface/50 mb-6">Hand-made Italian style pasta with locally sourced organic herbs and tomatoes.</p>
+                            <button class="text-[10px] font-bold uppercase tracking-widest text-primary hover:opacity-70">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay: 0.2s">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512152272829-e3139592d56f?auto=format&fit=crop&q=80&w=600" alt="Gourmet Burger" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-headline font-bold">KIKO Burger</h4>
+                                <span class="text-primary font-bold">Rs. 1850</span>
+                            </div>
+                            <p class="text-xs text-on-surface/50 mb-6">Premium beef patty with local cheddar and house-made foreign style brioche bun.</p>
+                            <button class="text-[10px] font-bold uppercase tracking-widest text-primary hover:opacity-70">Order Now</button>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl overflow-hidden reveal" style="transition-delay: 0.4s">
+                        <div class="h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&q=80&w=600" alt="French Pastries" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-headline font-bold">French Tart</h4>
+                                <span class="text-primary font-bold">Rs. 950</span>
+                            </div>
+                            <p class="text-xs text-on-surface/50 mb-6">Classic French pastry techniques applied to tropical local fruits and berries.</p>
+                            <button class="text-[10px] font-bold uppercase tracking-widest text-primary hover:opacity-70">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit Section -->
+        <section id="visit" class="py-section-gap px-container-padding bg-gray-50/50">
+            <div class="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-20 items-center reveal">
+                <div>
+                    <span class="text-primary font-headline text-[10px] font-bold tracking-[0.4em] uppercase mb-4 block">Find Us</span>
+                    <h2 class="font-headline text-4xl font-bold mb-10">Visit KIKO.</h2>
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary">location_on</span>
+                            </div>
+                            <div>
+                                <p class="font-headline text-xs font-bold uppercase tracking-widest text-on-surface/30 mb-2">Address</p>
+                                <p class="text-on-surface/70 leading-relaxed font-medium">
+                                    403/7, Thalawathugoda Road,<br/>
+                                    Hokandara South, Colombo,<br/>
+                                    Sri Lanka.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary">schedule</span>
+                            </div>
+                            <div>
+                                <p class="font-headline text-xs font-bold uppercase tracking-widest text-on-surface/30 mb-2">Hours</p>
+                                <p class="text-on-surface/70 leading-relaxed font-medium">
+                                    MON - SUN: 8:00 AM - 9:00 PM<br/>
+                                    Open All Holidays
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mt-12 bg-on-surface text-white px-10 py-4 rounded-full font-headline text-xs font-bold tracking-widest uppercase hover:bg-primary transition-all">Get Directions</button>
+                </div>
+                <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-xl grayscale-[0.2] hover:grayscale-0 transition-all duration-700">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec41b501?auto=format&fit=crop&q=80&w=800" alt="KIKO Exterior" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-20 px-container-padding bg-white border-t border-gray-100">
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-24">
+            <div class="md:col-span-2 space-y-8">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary-accent rounded-lg flex items-center justify-center">
+                        <span class="font-headline font-bold text-primary text-sm">K</span>
+                    </div>
+                    <span class="font-headline text-2xl font-bold tracking-tight">KIKO</span>
+                </div>
+                <p class="text-sm text-on-surface/40 max-w-sm leading-relaxed">
+                    A professional culinary space dedicated to merging international recipes with local sourcing. Neat designs, premium ingredients, and unforgettable flavors.
+                </p>
+            </div>
+            
+            <div class="space-y-6">
+                <p class="font-headline text-[10px] font-bold uppercase tracking-widest opacity-30">Quick Links</p>
+                <ul class="space-y-3 text-sm font-medium text-on-surface/60">
+                    <li><a href="#hero" class="hover:text-primary">Home</a></li>
+                    <li><a href="#about" class="hover:text-primary">Concept</a></li>
+                    <li><a href="#menu" class="hover:text-primary">Menu</a></li>
+                </ul>
+            </div>
+            
+            <div class="space-y-6">
+                <p class="font-headline text-[10px] font-bold uppercase tracking-widest opacity-30">Connect</p>
+                <ul class="space-y-3 text-sm font-medium text-on-surface/60">
+                    <li><a href="#" class="hover:text-primary">Instagram</a></li>
+                    <li><a href="#" class="hover:text-primary">Facebook</a></li>
+                    <li><a href="#" class="hover:text-primary">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-[1200px] mx-auto mt-20 pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] font-bold opacity-30 gap-4">
+            <p>© 2024 KIKO CAFE. HOKANDARA SOUTH, SRI LANKA.</p>
+            <p>LOCALLY MADE FOREIGN FOOD</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-6 hidden">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-sm" onclick="toggleModal()"></div>
+        <div class="bg-white w-full max-w-lg rounded-3xl p-10 relative z-10 border border-gray-100 shadow-2xl scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 opacity-30 hover:opacity-100">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="font-headline text-2xl font-bold mb-2">Reserve a Table.</h3>
+            <p class="text-sm opacity-40 mb-8">Professional service for your dining experience.</p>
+            
+            <form class="space-y-6" onsubmit="event.preventDefault(); alert('Request received. We will confirm shortly.'); toggleModal();">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest font-bold opacity-30 mb-2">Full Name</label>
+                    <input type="text" required class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-accent outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-bold opacity-30 mb-2">Date</label>
+                        <input type="date" required class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-accent outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-bold opacity-30 mb-2">Guests</label>
+                        <select class="w-full bg-gray-50 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-accent outline-none transition-all">
+                            <option>2 People</option>
+                            <option>4 People</option>
+                            <option>6+ People</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-on-surface text-white py-4 rounded-xl font-headline text-xs font-bold tracking-widest uppercase hover:bg-primary transition-all mt-4">Confirm Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Toggle
+        const modal = document.getElementById('booking-modal');
+        const modalContent = document.getElementById('modal-content');
+        function toggleModal() {
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openMenu = document.getElementById('open-menu');
+        const closeMenu = document.getElementById('close-menu');
+        openMenu.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>
